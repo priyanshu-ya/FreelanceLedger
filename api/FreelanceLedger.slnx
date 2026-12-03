@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FreelanceLedger.Api/FreelanceLedger.Api.csproj" />
+    <Project Path="src/FreelanceLedger.Domain/FreelanceLedger.Domain.csproj" />
+    <Project Path="src/FreelanceLedger.Infrastructure/FreelanceLedger.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FreelanceLedger.IntegrationTests/FreelanceLedger.IntegrationTests.csproj" />
+    <Project Path="tests/FreelanceLedger.UnitTests/FreelanceLedger.UnitTests.csproj" />
+  </Folder>
+</Solution>

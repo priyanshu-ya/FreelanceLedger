@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: freelanceledger
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: freelanceledger
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U freelanceledger -d freelanceledger"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    environment:
+      ConnectionStrings__Default: Host=postgres;Username=freelanceledger;Password=${POSTGRES_PASSWORD};Database=freelanceledger
+      Database__MigrateOnStartup: "true"
+      App__PublicUrl: ${APP_PUBLIC_URL:-http://localhost:8080}
+      Auth__SigningKey: ${AUTH_SIGNING_KEY:?Set AUTH_SIGNING_KEY in .env}
+      Auth__SecureCookie: ${SECURE_COOKIE:-true}
+      Otp__Delivery: ${OTP_DELIVERY:-smtp}
+      Otp__AllowConsole: ${OTP_ALLOW_CONSOLE:-false}
+      Smtp__Host: ${SMTP_HOST:-}
+      Smtp__Port: ${SMTP_PORT:-587}
+      Smtp__Username: ${SMTP_USERNAME:-}
+      Smtp__Password: ${SMTP_PASSWORD:-}
+      Smtp__From: ${SMTP_FROM:-}
+      ForwardedHeaders__TrustedNetwork: 172.30.0.0/24
+    volumes:
+      - uploads:/app/data/uploads
+    ports:
+      - "127.0.0.1:5080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+# A fixed subnet, so the API can trust the client address passed on by the web container.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  pgdata:
+  uploads:

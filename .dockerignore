@@ -1,0 +1,11 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+**/.vs
+**/*.user
+**/TestResults
+**/data/uploads
+**/.env
+api/tests

@@ -1,0 +1,93 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/bricolage-grotesque';
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f5f3ee;
+  --color-ink: #17141f;
+  --color-muted: #6b6676;
+  --color-line: #e6e2dc;
+  --color-accent: #5a3ee6;
+  --color-accent-strong: #4a2fd1;
+  --color-accent-soft: #eeeaff;
+  --color-pop: #d9f66f;
+  --color-coral: #ff8a65;
+  /* Chart series: money not yet confirmed, a lighter step of the accent. */
+  --color-unconfirmed: #a191f2;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(23 20 31 / 0.04), 0 8px 24px -12px rgb(23 20 31 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(23 20 31 / 0.05), 0 18px 36px -16px rgb(74 47 209 / 0.35);
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 100% -10%, rgb(90 62 230 / 0.09), transparent 60%),
+      radial-gradient(40rem 24rem at -10% 0%, rgb(255 138 101 / 0.08), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  h1 {
+    font-family: var(--font-display);
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition duration-150 active:scale-[0.98] disabled:cursor-default disabled:opacity-50 motion-reduce:transform-none motion-reduce:transition-none;
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-line bg-white p-5 shadow-card;
+  }
+  /* A card holding only quiet text is an empty or loading state. */
+  .card.text-muted {
+    @apply border-dashed bg-white/60 py-10 text-center shadow-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-lift hover:bg-accent-strong disabled:shadow-none;
+  }
+  .btn-quiet {
+    @apply btn border border-line bg-white shadow-xs hover:border-ink/25;
+  }
+  .btn-danger {
+    @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  }
+  .btn-pop {
+    @apply btn bg-pop text-ink hover:brightness-95;
+  }
+  .field {
+    @apply flex flex-col gap-2 text-sm font-semibold;
+  }
+  .input {
+    @apply min-h-12 w-full rounded-2xl border border-line bg-white px-4 text-base font-normal transition-colors hover:border-ink/25 focus:border-accent focus:ring-4 focus:ring-accent/15 focus:outline-none;
+  }
+  textarea.input {
+    @apply py-3;
+  }
+  .row {
+    @apply flex min-h-18 items-center justify-between gap-3 border-b border-line px-4 py-3.5 transition-colors last:border-b-0 hover:bg-accent-soft/50;
+  }
+  .list {
+    @apply overflow-hidden rounded-3xl border border-line bg-white shadow-card;
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold tracking-[0.14em] text-muted uppercase;
+  }
+  /* The one dark surface on a screen: its headline figure. */
+  .hero {
+    /* Utilities outrank this layer, so quiet text is lightened through its colour variable. */
+    --color-muted: rgb(255 255 255 / 0.72);
+    @apply relative isolate overflow-hidden rounded-[2rem] bg-ink p-6 text-white shadow-lift;
+    background-image:
+      radial-gradient(22rem 16rem at 100% 0%, rgb(90 62 230 / 0.85), transparent 70%),
+      radial-gradient(16rem 12rem at 85% 120%, rgb(255 138 101 / 0.45), transparent 70%);
+  }
+  .figure-xl {
+    @apply font-display text-4xl font-bold tracking-tight break-words sm:text-5xl;
+  }
+}
